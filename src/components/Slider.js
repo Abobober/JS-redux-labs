@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 
 const albums = [
     { title: "Rock Vibes", img: "https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4" },
@@ -11,14 +11,31 @@ const albums = [
 function Slider() {
     const [start, setStart] = useState(0);
     const visibleCount = 3;
+    const [fade, setFade] = useState(true);
 
     const next = () => {
-        setStart((prev) => (prev + 1) % albums.length);
+        setFade(false);
+        setTimeout(() => {
+            setStart((prev) => (prev + 1) % albums.length);
+            setFade(true);
+        }, 300);
     };
 
     const prev = () => {
-        setStart((prev) => (prev - 1 + albums.length) % albums.length);
+        setFade(false);
+        setTimeout(() => {
+            setStart((prev) => (prev - 1 + albums.length) % albums.length);
+            setFade(true);
+        }, 300);
     };
+
+    // 🚀 Автоматическая прокрутка
+    useEffect(() => {
+        const interval = setInterval(() => {
+            next();
+        }, 4000); // каждые 4 секунды
+        return () => clearInterval(interval);
+    }, []);
 
     const visible = [];
     for (let i = 0; i < visibleCount; i++) {
@@ -27,7 +44,15 @@ function Slider() {
 
     return (
         <div style={{ textAlign: "center", margin: "20px" }}>
-            <div style={{ display: "flex", justifyContent: "center", gap: "20px" }}>
+            <div
+                style={{
+                    display: "flex",
+                    justifyContent: "center",
+                    gap: "20px",
+                    transition: "opacity 0.3s ease-in-out",
+                    opacity: fade ? 1 : 0
+                }}
+            >
                 {visible.map((album, idx) => (
                     <div key={idx}>
                         <img
@@ -46,8 +71,8 @@ function Slider() {
                 ))}
             </div>
             <div style={{ marginTop: "15px" }}>
-                <button 
-                    onClick={prev} 
+                <button
+                    onClick={prev}
                     style={{
                         background: "#1db954",
                         color: "#fff",
@@ -60,8 +85,8 @@ function Slider() {
                 >
                     Back
                 </button>
-                <button 
-                    onClick={next} 
+                <button
+                    onClick={next}
                     style={{
                         background: "#1db954",
                         color: "#fff",
