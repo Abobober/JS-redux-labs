@@ -29,11 +29,10 @@ function Slider() {
         }, 300);
     };
 
-    // 🚀 Автоматическая прокрутка
     useEffect(() => {
         const interval = setInterval(() => {
             next();
-        }, 4000); // каждые 4 секунды
+        }, 4000);
         return () => clearInterval(interval);
     }, []);
 
