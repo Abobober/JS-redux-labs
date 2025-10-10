@@ -1,15 +1,22 @@
 import React from "react";
+import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
 import Header from "./components/Header";
 import Footer from "./components/Footer";
 import HomePage from "./pages/HomePage";
+import MusicPage from "./pages/MusicPage";
+import MusicDetail from "./pages/MusicDetail";
 
 function App() {
   return (
-    <div>
+    <Router>
       <Header />
-      <HomePage />
+      <Routes>
+        <Route path="/" element={<HomePage />} />
+        <Route path="/music" element={<MusicPage />} />
+        <Route path="/music/:id" element={<MusicDetail />} />
+      </Routes>
       <Footer />
-    </div>
+    </Router>
   );
 }
 

@@ -1,14 +1,15 @@
 import React from "react";
+import { Link } from "react-router-dom";
 
 function Header() {
     return (
-        <header style={{
-            background: "#1db954",
-            color: "#fff",
-            padding: "2px",
-            textAlign: "center"
-        }}>
-            <h1>Spofity</h1>
+        <header style={{ padding: "15px", background: "#333", color: "#fff" }}>
+      <nav>
+        <Link to="/" style={{ margin: "10px", color: "white" }}>Home</Link>
+        <Link to="/artists" style={{ margin: "10px", color: "white" }}>Artists</Link>
+        <Link to="/contacts" style={{ margin: "10px", color: "white" }}>Contacts</Link>
+        <Link to="/music" style={{ margin: "10px", color: "white" }}>Music</Link>
+      </nav>
         </header>
     );
 }
