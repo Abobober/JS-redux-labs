@@ -5,6 +5,7 @@ import Footer from "./components/Footer";
 import HomePage from "./pages/HomePage";
 import MusicPage from "./pages/MusicPage";
 import MusicDetail from "./pages/MusicDetail";
+import FavoritesPage from "./pages/FavoritesPage";
 
 function App() {
   return (
@@ -14,6 +15,7 @@ function App() {
         <Route path="/" element={<HomePage />} />
         <Route path="/music" element={<MusicPage />} />
         <Route path="/music/:id" element={<MusicDetail />} />
+        <Route path="/favorites" element={<FavoritesPage />} />
       </Routes>
       <Footer />
     </Router>
