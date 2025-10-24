@@ -6,6 +6,7 @@ import HomePage from "./pages/HomePage";
 import MusicPage from "./pages/MusicPage";
 import MusicDetail from "./pages/MusicDetail";
 import FavoritesPage from "./pages/FavoritesPage";
+import RegistrationPage from "./pages/RegistrationPage";
 
 function App() {
   return (
@@ -16,6 +17,7 @@ function App() {
         <Route path="/music" element={<MusicPage />} />
         <Route path="/music/:id" element={<MusicDetail />} />
         <Route path="/favorites" element={<FavoritesPage />} />
+        <Route path="/register" element={<RegistrationPage />} />
       </Routes>
       <Footer />
     </Router>
