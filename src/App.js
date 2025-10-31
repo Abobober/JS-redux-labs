@@ -7,6 +7,8 @@ import MusicPage from "./pages/MusicPage";
 import MusicDetail from "./pages/MusicDetail";
 import FavoritesPage from "./pages/FavoritesPage";
 import RegistrationPage from "./pages/RegistrationPage";
+import LoginPage from "./pages/LoginPage";
+import UsersPage from "./pages/UsersPage";
 
 function App() {
   return (
@@ -18,6 +20,8 @@ function App() {
         <Route path="/music/:id" element={<MusicDetail />} />
         <Route path="/favorites" element={<FavoritesPage />} />
         <Route path="/register" element={<RegistrationPage />} />
+        <Route path="/login" element={<LoginPage />} />
+        <Route path="/users" element={<UsersPage />} />
       </Routes>
       <Footer />
     </Router>

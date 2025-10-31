@@ -13,6 +13,7 @@ function Header() {
         <Link to="/music" style={{ margin: "10px", color: "white" }}>Music</Link>
         <Link to="/favorites">Favorites ({favCount})</Link>
         <Link to="/register" style={{ margin: "10px", color: "white" }}>Register</Link>
+        <Link to="/login" style={{ margin: "10px", color: "white" }}>Login</Link>
       </nav>
         </header>
     );
