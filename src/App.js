@@ -9,6 +9,7 @@ import FavoritesPage from "./pages/FavoritesPage";
 import RegistrationPage from "./pages/RegistrationPage";
 import LoginPage from "./pages/LoginPage";
 import UsersPage from "./pages/UsersPage";
+import BookingsPage from "./pages/BookingPage";
 
 function App() {
   return (
@@ -22,6 +23,7 @@ function App() {
         <Route path="/register" element={<RegistrationPage />} />
         <Route path="/login" element={<LoginPage />} />
         <Route path="/users" element={<UsersPage />} />
+        <Route path="/bookings" element={<BookingsPage />} />
       </Routes>
       <Footer />
     </Router>

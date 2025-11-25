@@ -6,13 +6,46 @@ import userReducer from "../slices/UserSlice";
 import registrationMiddleware from "../middleware/registrationMiddleware";
 import authReducer from "../slices/AuthSlice";
 import authMiddleware from "../middleware/authMiddleware";
+import bookingsReducer from "../slices/BookingSlice";
+
+const PERSIST_KEY = "abobober_app_state_v1";
+
+function loadState() {
+  try {
+    const serialized = localStorage.getItem(PERSIST_KEY);
+    if (!serialized) return undefined;
+    return JSON.parse(serialized);
+  } catch (e) {
+    console.warn("Failed to load state:", e);
+    return undefined;
+  }
+}
+
+function saveState(state) {
+  try {
+    localStorage.setItem(
+      PERSIST_KEY,
+      JSON.stringify({
+        auth: state.auth,
+        bookings: state.bookings,
+        favorite: state.favorite,
+        user: state.user
+      })
+    );
+  } catch (e) {
+    console.warn("Failed to save state:", e);
+  }
+}
 
 const rootReducer = combineReducers({
   post: postsReducer,
   favorite: favoritesReducer,
   user: userReducer,
   auth: authReducer,
+  bookings: bookingsReducer
 });
+
+const preloaded = loadState();
 
 const store = configureStore({
   reducer: rootReducer,
@@ -21,6 +54,11 @@ const store = configureStore({
       registrationMiddleware,
       authMiddleware,
     ]),
+    preloadedState: preloaded
+});
+
+store.subscribe(() => {
+  saveState(store.getState());
 });
 
 export default store;
