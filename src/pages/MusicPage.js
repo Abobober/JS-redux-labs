@@ -2,10 +2,12 @@ import React, { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { useDispatch, useSelector } from "react-redux";
 import { addFavorite, removeFavourite } from "../slices/FavoriteSlice";
+import { setMusicFilter } from "../slices/MusicSlice";
 
 function MusicPage() {
   const [albums, setAlbums] = useState([]);
   const dispatch = useDispatch();
+  const musicFilter = useSelector((state) => state.music.filter);
   const favList = useSelector((state) => state.favorite?.list || []);
 
   useEffect(() => {
@@ -25,11 +27,31 @@ function MusicPage() {
     }
   };
 
+  const filteredAlbums =
+    musicFilter === "all"
+      ? albums
+      : musicFilter === "favorites"
+      ? albums.filter((a) => isFavorite(a.id))
+      : albums;
+
   return (
     <div style={{ padding: "20px" }}>
       <h2 style={{ marginBottom: "15px" }}>Album List</h2>
+
+      <div style={{ marginBottom: "20px" }}>
+        <label style={{ marginRight: "10px" }}>Filter:</label>
+        <select
+          value={musicFilter}
+          onChange={(e) => dispatch(setMusicFilter(e.target.value))}
+          style={{ padding: "6px", borderRadius: "5px" }}
+        >
+          <option value="all">All</option>
+          <option value="favorites">Favorites</option>
+        </select>
+      </div>
+
       <ul style={{ listStyle: "none", padding: 0 }}>
-        {albums.map((album) => (
+        {filteredAlbums.map((album) => (
           <li
             key={album.id}
             style={{

@@ -7,6 +7,7 @@ import registrationMiddleware from "../middleware/registrationMiddleware";
 import authReducer from "../slices/AuthSlice";
 import authMiddleware from "../middleware/authMiddleware";
 import bookingsReducer from "../slices/BookingSlice";
+import musicReducer from "../slices/MusicSlice";
 
 const PERSIST_KEY = "abobober_app_state_v1";
 
@@ -42,7 +43,8 @@ const rootReducer = combineReducers({
   favorite: favoritesReducer,
   user: userReducer,
   auth: authReducer,
-  bookings: bookingsReducer
+  bookings: bookingsReducer,
+  music: musicReducer 
 });
 
 const preloaded = loadState();
