@@ -2,13 +2,7 @@ import React from "react";
 
 function Footer() {
     return (
-        <footer style={{
-            background: "#111",
-            color: "#fff",
-            textAlign: "center",
-            padding: "10px",
-            marginTop: "20px"
-        }}>
+        <footer className="site-footer">
             <p>© 2025 Spofity. All rights reserved.</p>
         </footer>
     );

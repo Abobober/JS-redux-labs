@@ -10,6 +10,10 @@ import RegistrationPage from "./pages/RegistrationPage";
 import LoginPage from "./pages/LoginPage";
 import UsersPage from "./pages/UsersPage";
 import BookingsPage from "./pages/BookingPage";
+import EditBookingPage from "./pages/EditBookingPage";
+import AboutPage from "./pages/AboutPage";
+import ContactsPage from "./pages/ContactsPage";
+import "./styles/inlineStyles.css";
 
 function App() {
   return (
@@ -24,6 +28,9 @@ function App() {
         <Route path="/login" element={<LoginPage />} />
         <Route path="/users" element={<UsersPage />} />
         <Route path="/bookings" element={<BookingsPage />} />
+        <Route path="/edit/:id" element={<EditBookingPage />} />
+        <Route path="/about" element={<AboutPage />} />
+        <Route path="/contacts" element={<ContactsPage />} />
       </Routes>
       <Footer />
     </Router>

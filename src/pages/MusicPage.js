@@ -3,6 +3,8 @@ import { Link } from "react-router-dom";
 import { useDispatch, useSelector } from "react-redux";
 import { addFavorite, removeFavourite } from "../slices/FavoriteSlice";
 import { setMusicFilter } from "../slices/MusicSlice";
+import "../styles/layout.css";
+import "../styles/music.css";
 
 function MusicPage() {
   const [albums, setAlbums] = useState([]);
@@ -35,42 +37,25 @@ function MusicPage() {
       : albums;
 
   return (
-    <div style={{ padding: "20px" }}>
-      <h2 style={{ marginBottom: "15px" }}>Album List</h2>
+    <div className="page-container">
+      <h2 className="album-title">Album List</h2>
 
-      <div style={{ marginBottom: "20px" }}>
-        <label style={{ marginRight: "10px" }}>Filter:</label>
+      <div className="filter-row">
+        <label>Filter:</label>
         <select
           value={musicFilter}
           onChange={(e) => dispatch(setMusicFilter(e.target.value))}
-          style={{ padding: "6px", borderRadius: "5px" }}
         >
           <option value="all">All</option>
           <option value="favorites">Favorites</option>
         </select>
       </div>
 
-      <ul style={{ listStyle: "none", padding: 0 }}>
+      <ul className="album-list">
         {filteredAlbums.map((album) => (
-          <li
-            key={album.id}
-            style={{
-              marginBottom: "10px",
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "space-between",
-              gap: "12px"
-            }}
-          >
+          <li key={album.id} className="album-item">
             <div>
-              <Link
-                to={`/music/${album.id}`}
-                style={{
-                  color: "#1db954",
-                  textDecoration: "none",
-                  fontWeight: "500"
-                }}
-              >
+              <Link to={`/music/${album.id}`} className="album-link">
                 🎵 {album.title}
               </Link>
             </div>
@@ -78,13 +63,7 @@ function MusicPage() {
             <div>
               <button
                 onClick={() => toggleFavorite(album)}
-                style={{
-                  padding: "6px 10px",
-                  borderRadius: 6,
-                  border: "1px solid #ccc",
-                  background: isFavorite(album.id) ? "#ffecec" : "#fff",
-                  cursor: "pointer"
-                }}
+                className={`fav-btn ${isFavorite(album.id) ? "active" : ""}`}
               >
                 {isFavorite(album.id) ? "Remove from favs" : "Add to favs"}
               </button>

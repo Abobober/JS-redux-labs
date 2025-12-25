@@ -53,48 +53,48 @@ export default function BookingForm() {
   };
 
   return (
-    <form onSubmit={handleSubmit} style={{ border: "1px solid #ddd", padding: 16, borderRadius: 8 }}>
+    <form onSubmit={handleSubmit} className="booking-form">
       <h3>Add order</h3>
 
-      <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 10 }}>
+      <div className="grid-2">
         <div>
           <label>Customer name*</label>
-          <input value={name} onChange={(e) => setName(e.target.value)} style={{ width: "100%", padding: 8 }} />
+          <input value={name} onChange={(e) => setName(e.target.value)} className="full-input" />
           {errors.name && <div style={{ color: "red" }}>{errors.name}</div>}
         </div>
 
         <div>
           <label>Order date*</label>
-          <input type="datetime-local" value={date} onChange={(e) => setDate(e.target.value)} style={{ width: "100%", padding: 8 }} />
+          <input type="datetime-local" value={date} onChange={(e) => setDate(e.target.value)} className="full-input" />
           {errors.date && <div style={{ color: "red" }}>{errors.date}</div>}
         </div>
 
         <div>
           <label>Quantity*</label>
-          <input type="number" min="1" value={guests} onChange={(e) => setGuests(e.target.value)} style={{ width: "100%", padding: 8 }} />
+          <input type="number" min="1" value={guests} onChange={(e) => setGuests(e.target.value)} className="full-input" />
           {errors.guests && <div style={{ color: "red" }}>{errors.guests}</div>}
         </div>
 
         <div>
           <label>Catalog number</label>
-          <input value={table} onChange={(e) => setTable(e.target.value)} style={{ width: "100%", padding: 8 }} />
+          <input value={table} onChange={(e) => setTable(e.target.value)} className="full-input" />
         </div>
 
         <div>
           <label>Phone</label>
-          <input value={phone} onChange={(e) => setPhone(e.target.value)} style={{ width: "100%", padding: 8 }} />
+          <input value={phone} onChange={(e) => setPhone(e.target.value)} className="full-input" />
           {errors.phone && <div style={{ color: "red" }}>{errors.phone}</div>}
         </div>
 
         <div>
           <label>Email</label>
-          <input value={email} onChange={(e) => setEmail(e.target.value)} style={{ width: "100%", padding: 8 }} />
+          <input value={email} onChange={(e) => setEmail(e.target.value)} className="full-input" />
           {errors.email && <div style={{ color: "red" }}>{errors.email}</div>}
         </div>
 
         <div style={{ gridColumn: "1 / -1" }}>
           <label>Record type</label>
-          <select value={eventType} onChange={(e) => setEventType(e.target.value)} style={{ width: "100%", padding: 8 }}>
+          <select value={eventType} onChange={(e) => setEventType(e.target.value)} className="full-input">
             <option value="vinyl">Vinyl</option>
             <option value="limited">Limited edition</option>
             <option value="collector">Collector’s item</option>
@@ -103,8 +103,8 @@ export default function BookingForm() {
         </div>
       </div>
 
-      <div style={{ marginTop: 12, textAlign: "right" }}>
-        <button type="submit" style={{ padding: "8px 12px" }}>Add</button>
+      <div className="form-actions">
+        <button type="submit" className="btn">Add</button>
       </div>
     </form>
   );

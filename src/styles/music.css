@@ -1,0 +1,58 @@
+/* Container / page spacing (page-container is in layout.css) */
+
+.album-title {
+  margin-bottom: 15px;
+  font-size: 1.25rem;
+}
+
+.filter-row {
+  margin-bottom: 20px;
+  display: flex;
+  align-items: center;
+}
+
+.filter-row label {
+  margin-right: 10px;
+}
+
+.filter-row select {
+  padding: 6px;
+  border-radius: 5px;
+  border: 1px solid #d1d5db;
+  background: #fff;
+}
+
+/* Album list */
+.album-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.album-item {
+  margin-bottom: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+/* Link */
+.album-link {
+  color: #1db954;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+/* Favorite button */
+.fav-btn {
+  padding: 6px 10px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+  background: #fff;
+  cursor: pointer;
+}
+
+.fav-btn.active {
+  background: #ffecec;
+}

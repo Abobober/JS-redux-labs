@@ -30,19 +30,19 @@ export default function BookingsPage() {
   }, [bookings, query, sortBy]);
 
   return (
-    <div style={{ padding: 20, maxWidth: 900, margin: "0 auto" }}>
+    <div className="page-main">
       <h1>Order music here</h1>
 
       <BookingForm />
 
-      <div style={{ marginTop: 20, display: "flex", gap: 12, alignItems: "center" }}>
+      <div className="search-row">
         <input
           placeholder="Search by customer name"
           value={query}
           onChange={(e) => setQuery(e.target.value)}
-          style={{ padding: "8px", flex: 1 }}
+          className="search-input"
         />
-        <select value={sortBy} onChange={(e) => setSortBy(e.target.value)} style={{ padding: 8 }}>
+        <select value={sortBy} onChange={(e) => setSortBy(e.target.value)} className="select-input">
           <option value="date">Sort by: order date</option>
           <option value="guests">Sort by: quantity</option>
           <option value="name">Sort by: name</option>
@@ -53,7 +53,7 @@ export default function BookingsPage() {
               dispatch(setBookings([]));
             }
           }}
-          style={{ padding: "8px 12px" }}
+          className="btn"
         >
           Clear all
         </button>

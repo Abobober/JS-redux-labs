@@ -12,14 +12,14 @@ function RegistrationPage() {
   };
 
   return (
-    <div style={{ textAlign: "center", marginTop: 50 }}>
+    <div className="centered-form">
       <h2>User Registration</h2>
       <input
         type="text"
         placeholder="Name"
         value={name}
         onChange={(e) => setName(e.target.value)}
-        style={{ margin: "10px", padding: "8px" }}
+        className="input-inline"
       />
       <br />
       <input
@@ -27,10 +27,10 @@ function RegistrationPage() {
         placeholder="Email"
         value={email}
         onChange={(e) => setEmail(e.target.value)}
-        style={{ margin: "10px", padding: "8px" }}
+        className="input-inline"
       />
       <br />
-      <button onClick={handleRegister} style={{ padding: "8px 16px" }}>
+      <button onClick={handleRegister} className="btn">
         Register
       </button>
     </div>

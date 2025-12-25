@@ -42,62 +42,21 @@ function Slider() {
     }
 
     return (
-        <div style={{ textAlign: "center", margin: "20px" }}>
+        <div className="slider-root">
             <div
-                style={{
-                    display: "flex",
-                    justifyContent: "center",
-                    gap: "20px",
-                    transition: "opacity 0.3s ease-in-out",
-                    opacity: fade ? 1 : 0
-                }}
+                className="slider-row"
+                style={{ opacity: fade ? 1 : 0 }}
             >
                 {visible.map((album, idx) => (
-                    <div key={idx}>
-                        <img
-                            src={album.img}
-                            alt={album.title}
-                            style={{
-                                width: "200px",
-                                height: "200px",
-                                borderRadius: "10px",
-                                objectFit: "cover",
-                                boxShadow: "0 4px 8px rgba(0,0,0,0.2)"
-                            }}
-                        />
-                        <p style={{ color: "#333", marginTop: "5px" }}>{album.title}</p>
+                    <div key={idx} className="slider-item">
+                        <img src={album.img} alt={album.title} />
+                        <p className="slider-title">{album.title}</p>
                     </div>
                 ))}
             </div>
             <div style={{ marginTop: "15px" }}>
-                <button
-                    onClick={prev}
-                    style={{
-                        background: "#1db954",
-                        color: "#fff",
-                        border: "none",
-                        padding: "10px 15px",
-                        margin: "5px",
-                        borderRadius: "5px",
-                        cursor: "pointer"
-                    }}
-                >
-                    Back
-                </button>
-                <button
-                    onClick={next}
-                    style={{
-                        background: "#1db954",
-                        color: "#fff",
-                        border: "none",
-                        padding: "10px 15px",
-                        margin: "5px",
-                        borderRadius: "5px",
-                        cursor: "pointer"
-                    }}
-                >
-                    Next
-                </button>
+                <button onClick={prev} className="primary-button">Back</button>
+                <button onClick={next} className="primary-button">Next</button>
             </div>
         </div>
     );

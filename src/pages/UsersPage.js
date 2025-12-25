@@ -5,7 +5,7 @@ export default function UsersPage() {
   const user = useSelector((state) => state.auth.user);
 
   return (
-    <div style={{ textAlign: "center", marginTop: "100px" }}>
+    <div className="centered-top">
       {user ? (
         <>
           <h2>Welcome, {user.username}!</h2>

@@ -9,7 +9,7 @@ export default function FavoritesPage() {
 
   if (favList.length === 0) {
     return (
-      <div style={{ padding: 20 }}>
+      <div className="page-padding">
         <h1>Favorites</h1>
         <p>No favs yet.</p>
       </div>
@@ -17,33 +17,20 @@ export default function FavoritesPage() {
   }
 
   return (
-    <div style={{ padding: 20 }}>
+    <div className="page-padding">
       <h1>Favorites</h1>
-      <ul style={{ listStyle: "none", padding: 0 }}>
+      <ul className="fav-list">
         {favList.map((item) => (
-          <li
-            key={item.id}
-            style={{
-              marginBottom: 12,
-              display: "flex",
-              justifyContent: "space-between",
-              alignItems: "center"
-            }}
-          >
+          <li key={item.id} className="fav-item">
             <div>
-              <Link to={`/music/${item.id}`} style={{ textDecoration: "none", color: "#1db954" }}>
+              <Link to={`/music/${item.id}`} className="fav-link">
                 🎵 {item.title}
               </Link>
             </div>
             <div>
               <button
                 onClick={() => dispatch(removeFavourite(item.id))}
-                style={{
-                  padding: "6px 10px",
-                  borderRadius: 6,
-                  border: "1px solid #ccc",
-                  cursor: "pointer"
-                }}
+                className="btn-small"
               >
                 Remove
               </button>

@@ -1,0 +1,74 @@
+.edit-booking-container {
+  padding: 20px;
+  max-width: 450px;
+  margin: 0 auto;
+}
+
+.edit-booking-container h2 {
+  margin-bottom: 20px;
+}
+
+.edit-booking-form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.edit-booking-form label {
+  display: flex;
+  flex-direction: column;
+  font-weight: 500;
+  gap: 4px;
+}
+
+.edit-booking-form input {
+  padding: 8px;
+  border-radius: 4px;
+  border: 1px solid #ccc;
+  font-size: 15px;
+}
+
+.edit-booking-form input:focus {
+  border-color: #333;
+  outline: none;
+}
+
+.edit-booking-error {
+  color: red;
+  font-weight: bold;
+  margin-bottom: 10px;
+}
+
+.edit-booking-buttons {
+  display: flex;
+  gap: 12px;
+  margin-top: 10px;
+}
+
+.save-btn {
+  padding: 10px 14px;
+  background: #4CAF50;
+  color: white;
+  border: none;
+  cursor: pointer;
+  border-radius: 4px;
+  font-weight: 600;
+}
+
+.cancel-btn {
+  padding: 10px 14px;
+  background: #777;
+  color: white;
+  border: none;
+  cursor: pointer;
+  border-radius: 4px;
+  font-weight: 600;
+}
+
+.save-btn:hover {
+  background: #3e8f41;
+}
+
+.cancel-btn:hover {
+  background: #666;
+}

@@ -23,9 +23,15 @@ const bookingsSlice = createSlice({
     },
     setBookings: (state, action) => {
       state.list = action.payload || [];
+    },
+    updateBooking: (state, action) => {
+      const index = state.list.findIndex(b => b.id === action.payload.id);
+      if (index !== -1) {
+        state.list[index] = action.payload;
+      }
     }
   }
 });
 
-export const { addBooking, removeBooking, clearBookings, setBookings } = bookingsSlice.actions;
+export const { addBooking, removeBooking, clearBookings, setBookings, updateBooking } = bookingsSlice.actions;
 export default bookingsSlice.reducer;
